@@ -16,3 +16,4 @@ L'entreprise s'est historiquement appuyée sur des VPN et des pare-feux. Une foi
 2. **Provisionnement :** Scripts Terraform qui créent des groupes d'utilisateurs spécifiques (ex: `Helpdesk`, `Finance`) et des mappages de rôles.
 3. **Moindre Privilège :** Une démonstration claire d'un utilisateur à qui l'on accorde des privilèges excessifs (simulation d'une erreur).
 4. **Détection :** Un script Python qui interroge l'API Keycloak, détecte les utilisateurs ayant à la fois des rôles à hauts privilèges (ex: `Admin`) et à faibles privilèges (ex: `Helpdesk`) simultanément, et produit un rapport.
+

@@ -14,7 +14,7 @@ A mid-sized financial entity needs to migrate from a flat network perimeter to a
 ## Repository Structure
 - `01-context/`: Business problem and scope.
 - `02-architecture/`: Zero Trust architecture and IAM design.
-- `03-implementation/`: Docker Compose, Terraform, and the Python privilege scanner.
+- `03-put in placeation/`: Docker Compose, Terraform, and the Python privilege scanner.
 - `04-operations/`: Runbook for access reviews.
 - `05-governance/`: Access control and IAM policy.
 
@@ -39,8 +39,9 @@ Une entité financière de taille moyenne doit migrer d'un périmètre réseau p
 ## Structure du Répertoire
 - `01-context/` : Problème métier et périmètre.
 - `02-architecture/` : Architecture Zero Trust et conception IAM.
-- `03-implementation/` : Docker Compose, Terraform et scanner de privilèges Python.
+- `03-put in placeation/` : Docker Compose, Terraform et scanner de privilèges Python.
 - `04-operations/` : Runbook pour les revues d'accès.
 - `05-governance/` : Politique de contrôle d'accès et IAM.
 
 </details>
+

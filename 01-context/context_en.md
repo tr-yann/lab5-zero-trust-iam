@@ -16,3 +16,4 @@ The company has historically relied on VPNs and firewalls. Once inside the netwo
 2. **Provisioning:** Terraform scripts that create specific user groups (e.g., `Helpdesk`, `Finance`) and role mappings.
 3. **Least Privilege:** A clear demonstration of a user being granted excessive privileges (simulating a mistake).
 4. **Detection:** A Python script that queries the Keycloak API, detects users with both high-privilege (e.g., `Admin`) and low-privilege (e.g., `Helpdesk`) roles simultaneously, and outputs a report.
+

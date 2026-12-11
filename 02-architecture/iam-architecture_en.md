@@ -28,3 +28,4 @@ We will simulate this exact scenario in Terraform:
 - We will create a user named `john.doe`.
 - We will intentionally assign `john.doe` to BOTH groups, simulating a provisioning error.
 - The Python scanner will be tasked with finding this exact violation.
+

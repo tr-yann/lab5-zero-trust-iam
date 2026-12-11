@@ -15,3 +15,4 @@
 - If a user requires temporary Admin access, they must request it via a ticket.
 - Access is granted via a "Just-In-Time" (JIT) role with a maximum duration of 24 hours.
 - The automated scanner runs daily to ensure JIT roles are not left active.
+

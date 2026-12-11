@@ -15,3 +15,4 @@ Définir les règles pour accorder, surveiller et révoquer l'accès aux systèm
 
 ## 4. Revue des Accès
 - Les droits d'accès sont examinés chaque trimestre. Tout compte dormant (aucune connexion depuis 90 jours) est désactivé automatiquement.
+

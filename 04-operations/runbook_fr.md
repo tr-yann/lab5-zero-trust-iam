@@ -15,3 +15,4 @@
 - Si un utilisateur a besoin d'un accès Admin temporaire, il doit en faire la demande via un ticket.
 - L'accès est accordé via un rôle "Just-In-Time" (JIT) avec une durée maximale de 24 heures.
 - Le scanner automatisé s'exécute quotidiennement pour s'assurer que les rôles JIT ne restent pas actifs.
+
