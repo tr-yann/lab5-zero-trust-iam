@@ -1,4 +1,4 @@
-[🇬🇧 Read in English](runbook_en.md) | 🇫🇷 Version Française
+﻿[🇬🇧 Read in English](runbook_en.md) | 🇫🇷 Version Française
 
 # Runbook Opérationnel : Revues d'Accès IAM
 

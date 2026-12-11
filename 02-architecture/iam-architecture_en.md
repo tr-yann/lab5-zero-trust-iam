@@ -1,4 +1,4 @@
-[🇫🇷 Lire en Français](iam-architecture_fr.md) | 🇬🇧 English Version
+﻿[🇫🇷 Lire en Français](iam-architecture_fr.md) | 🇬🇧 English Version
 
 # Zero Trust IAM Architecture
 

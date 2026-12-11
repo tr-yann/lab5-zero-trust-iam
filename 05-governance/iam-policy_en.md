@@ -1,4 +1,4 @@
-[🇫🇷 Lire en Français](iam-policy_fr.md) | 🇬🇧 English Version
+﻿[🇫🇷 Lire en Français](iam-policy_fr.md) | 🇬🇧 English Version
 
 # Identity and Access Management (IAM) Policy
 
