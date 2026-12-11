@@ -1,0 +1,15 @@
+[🇬🇧 Read in English](retrospective_en.md) | 🇫🇷 Version Française
+
+# Retour d'Expérience : Lab 5
+
+## Ce qui a bien fonctionné
+- **L'Identité comme Périmètre :** L'utilisation de Keycloak en local a prouvé que nous n'avons pas besoin d'une configuration réseau complexe pour démontrer le Zero Trust. Le fournisseur d'identité est le nouveau plan de contrôle.
+- **La Gouvernance as Code :** Écrire un script Python pour interroger l'API Keycloak et détecter la dérive des privilèges est une énorme amélioration par rapport aux revues manuelles sur Excel. Cela fournit des preuves immédiates et exploitables pour les auditeurs.
+
+## Ce que je ferais différemment
+- **Accès Just-In-Time (JIT) :** Dans un environnement réel, j'intégrerais un workflow pour accorder un accès Admin temporaire uniquement sur demande, plutôt que des privilèges permanents (standing privileges).
+- **Alerting :** Le script Python s'affiche actuellement dans la console. En production, il devrait envoyer une alerte à un SIEM (comme Wazuh du Lab 3) ou à un canal Slack.
+
+## Risques Résiduels
+- L'instance Keycloak tourne en local sans TLS. En production, tout le trafic vers l'IdP doit être chiffré (HTTPS).
+- Les identifiants admin de Keycloak sont codés en dur dans le fichier Terraform pour les besoins du lab. En production, ceux-ci doivent être injectés via des variables d'environnement ou un gestionnaire de secrets.
