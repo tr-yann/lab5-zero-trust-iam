@@ -1,4 +1,4 @@
-﻿[🇬🇧 Read in English](iam-policy_en.md) | 🇫🇷 Version Française
+﻿[Read in English](iam-policy_en.md) | Version Française
 
 # Politique de Gestion des Identités et des Accès (IAM)
 
@@ -15,4 +15,5 @@ Définir les règles pour accorder, surveiller et révoquer l'accès aux systèm
 
 ## 4. Revue des Accès
 - Les droits d'accès sont examinés chaque trimestre. Tout compte dormant (aucune connexion depuis 90 jours) est désactivé automatiquement.
+
 

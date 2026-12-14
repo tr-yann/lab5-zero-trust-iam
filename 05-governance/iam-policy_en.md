@@ -1,4 +1,4 @@
-﻿[🇫🇷 Lire en Français](iam-policy_fr.md) | 🇬🇧 English Version
+﻿[Lire en Français](iam-policy_fr.md) | English Version
 
 # Identity and Access Management (IAM) Policy
 
@@ -15,4 +15,5 @@ To define the rules for granting, monitoring, and revoking access to company sys
 
 ## 4. Access Review
 - Access rights are reviewed quarterly. Any dormant accounts (no login for 90 days) are disabled automatically.
+
 

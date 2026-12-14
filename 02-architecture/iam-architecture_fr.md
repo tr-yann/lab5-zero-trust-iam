@@ -1,4 +1,4 @@
-﻿[🇬🇧 Read in English](iam-architecture_en.md) | 🇫🇷 Version Française
+﻿[Read in English](iam-architecture_en.md) | Version Française
 
 # Architecture IAM Zero Trust
 
@@ -28,4 +28,5 @@ Nous allons simuler ce scénario exact dans Terraform :
 - Nous allons créer un utilisateur nommé `john.doe`.
 - Nous allons intentionnellement assigner `john.doe` aux DEUX groupes, simulant une erreur de provisionnement.
 - Le scanner Python aura pour tâche de trouver cette violation exacte.
+
 

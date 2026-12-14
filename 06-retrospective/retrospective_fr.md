@@ -1,4 +1,4 @@
-﻿[🇬🇧 Read in English](retrospective_en.md) | 🇫🇷 Version Française
+﻿[Read in English](retrospective_en.md) | Version Française
 
 # Retour d'Expérience : Lab 5
 
@@ -13,4 +13,5 @@
 ## Risques Résiduels
 - L'instance Keycloak tourne en local sans TLS. En production, tout le trafic vers l'IdP doit être chiffré (HTTPS).
 - Les identifiants admin de Keycloak sont codés en dur dans le fichier Terraform pour les besoins du lab. En production, ceux-ci doivent être injectés via des variables d'environnement ou un gestionnaire de secrets.
+
 

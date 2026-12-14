@@ -1,6 +1,6 @@
 ﻿# Lab 5: Zero Trust Identity and Access Management (IAM)
 
-🇬🇧 English Version (Scroll down for 🇫🇷 French Version)
+English Version (Scroll down for French Version)
 
 ## Business Problem
 A mid-sized financial entity needs to migrate from a flat network perimeter to a Zero Trust architecture. The primary challenge is managing identity and access. The CISO requires a lab environment that demonstrates how to provision roles via Infrastructure as Code, enforce least privilege, and automatically detect "privilege creep" (users or systems accumulating too many permissions over time).
@@ -21,7 +21,7 @@ A mid-sized financial entity needs to migrate from a flat network perimeter to a
 ---
 
 <details>
-<summary><b>🇫🇷 Cliquez ici pour lire la version française</b></summary>
+<summary><b>Cliquez ici pour lire la version française</b></summary>
 
 <br>
 
@@ -44,6 +44,7 @@ Une entité financière de taille moyenne doit migrer d'un périmètre réseau p
 - `05-governance/` : Politique de contrôle d'accès et IAM.
 
 </details>
+
 
 
 
