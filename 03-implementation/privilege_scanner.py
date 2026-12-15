@@ -16,17 +16,33 @@ import requests
 TIMEOUT_SECONDS = 10
 
 
-def _configuration() -> tuple[str, str, str, str]:
+def _configuration() -> tuple[str, str, dict[str, str]]:
     base_url = os.getenv("KEYCLOAK_URL", "http://localhost:8080").rstrip("/")
     realm = os.getenv("KEYCLOAK_REALM", "master")
+    client_id = os.getenv("KEYCLOAK_CLIENT_ID")
+    client_secret = os.getenv("KEYCLOAK_CLIENT_SECRET")
+    if client_id and client_secret:
+        payload = {
+            "client_id": client_id,
+            "client_secret": client_secret,
+            "grant_type": "client_credentials",
+        }
+        return base_url, realm, payload
+
+    # Password grant is retained only as an explicit local-lab fallback.
     username = os.getenv("KEYCLOAK_ADMIN_USER")
     password = os.getenv("KEYCLOAK_ADMIN_PASSWORD")
-    if not username or not password:
-        raise RuntimeError(
-            "Set KEYCLOAK_ADMIN_USER and KEYCLOAK_ADMIN_PASSWORD before running."
-        )
-    return base_url, realm, username, password
-
+    if username and password and os.getenv("KEYCLOAK_ALLOW_PASSWORD_GRANT") == "true":
+        return base_url, realm, {
+            "client_id": "admin-cli",
+            "username": username,
+            "password": password,
+            "grant_type": "password",
+        }
+    raise RuntimeError(
+        "Set KEYCLOAK_CLIENT_ID and KEYCLOAK_CLIENT_SECRET for service-account "
+        "authentication. The local password grant requires KEYCLOAK_ALLOW_PASSWORD_GRANT=true."
+    )
 
 def _request_json(method: str, url: str, **kwargs: Any) -> Any:
     response = requests.request(method, url, timeout=TIMEOUT_SECONDS, **kwargs)
@@ -35,13 +51,7 @@ def _request_json(method: str, url: str, **kwargs: Any) -> Any:
 
 
 def get_admin_token() -> str:
-    base_url, realm, username, password = _configuration()
-    payload = {
-        "client_id": "admin-cli",
-        "username": username,
-        "password": password,
-        "grant_type": "password",
-    }
+    base_url, realm, payload = _configuration()
     result = _request_json(
         "POST",
         f"{base_url}/realms/{realm}/protocol/openid-connect/token",
@@ -93,7 +103,7 @@ def find_privilege_creep(
 
 
 def scan_privilege_creep(token: str) -> list[str]:
-    base_url, realm, _, _ = _configuration()
+    base_url, realm, _ = _configuration()
     headers = {"Authorization": f"Bearer {token}", "Accept": "application/json"}
     realm_url = f"{base_url}/admin/realms/{realm}"
     groups = _fetch_all(f"{realm_url}/groups", headers)
