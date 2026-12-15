@@ -67,7 +67,9 @@ def _fetch_all(url: str, headers: dict[str, str]) -> list[dict[str, Any]]:
         )
         if not isinstance(page, list):
             raise RuntimeError(f"Unexpected paginated response from {url}.")
-        results.extend(item for item in page if isinstance(item, dict))
+        if any(not isinstance(item, dict) for item in page):
+            raise RuntimeError(f"Malformed item in paginated response from {url}.")
+        results.extend(page)
         if len(page) < page_size:
             return results
         first += page_size
