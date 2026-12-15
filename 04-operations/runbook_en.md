@@ -2,6 +2,25 @@
 
 # Operational Runbook: IAM Access Reviews
 
+## 0. Scanner authentication and prerequisites
+
+Use a dedicated confidential Keycloak client with service accounts enabled. Assign only the realm-management roles required to query users and groups (for example, query-users, view-users and query-groups); do not grant full realm administration.
+
+Set the scanner configuration in the execution environment:
+
+```bash
+export KEYCLOAK_URL="https://keycloak.example.test"
+export KEYCLOAK_REALM="security"
+export KEYCLOAK_CLIENT_ID="iam-audit"
+export KEYCLOAK_CLIENT_SECRET="<secret from the approved secret store>"
+```
+
+The scanner uses the OAuth2 client-credentials grant by default. Keep TLS certificate verification enabled and trust the issuing CA. The admin-cli password grant is disabled unless KEYCLOAK_ALLOW_PASSWORD_GRANT=true is explicitly set for an isolated local exercise. Do not use that fallback in scheduled or production scans.
+
+The scanner currently checks membership conflicts between the exact Keycloak groups Admin_Group and Helpdesk_Group. Confirm these group names and the scanner service account's read permissions before scheduling the job.
+
+
+
 ## 1. Automated Scanning
 - Run `python privilege_scanner.py` weekly via a cron job or CI/CD pipeline.
 - Any user found in both a privileged and standard group must be investigated immediately.
