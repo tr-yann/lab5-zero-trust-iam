@@ -37,3 +37,42 @@ def test_paginated_keycloak_response_fails_closed_on_malformed_item(monkeypatch)
     import pytest
     with pytest.raises(RuntimeError, match="Malformed item"):
         scanner._fetch_all("https://keycloak.example.test/admin/users", {"Authorization": "Bearer test"})
+
+
+def test_uses_keycloak_service_account_client_credentials(monkeypatch):
+    monkeypatch.setenv("KEYCLOAK_URL", "https://keycloak.example.test")
+    monkeypatch.setenv("KEYCLOAK_REALM", "security")
+    monkeypatch.setenv("KEYCLOAK_CLIENT_ID", "iam-audit")
+    monkeypatch.setenv("KEYCLOAK_CLIENT_SECRET", "client-secret")
+    captured = {}
+
+    class FakeResponse:
+        def raise_for_status(self):
+            pass
+
+        def json(self):
+            return {"access_token": "service-account-token"}
+
+    def fake_request(method, url, **kwargs):
+        captured.update(method=method, url=url, **kwargs)
+        return FakeResponse()
+
+    monkeypatch.setattr(scanner.requests, "request", fake_request)
+
+    assert scanner.get_admin_token() == "service-account-token"
+    assert captured["data"]["grant_type"] == "client_credentials"
+    assert captured["data"]["client_id"] == "iam-audit"
+    assert "username" not in captured["data"]
+
+
+def test_password_grant_requires_explicit_local_lab_opt_in(monkeypatch):
+    import pytest
+
+    monkeypatch.delenv("KEYCLOAK_CLIENT_ID", raising=False)
+    monkeypatch.delenv("KEYCLOAK_CLIENT_SECRET", raising=False)
+    monkeypatch.setenv("KEYCLOAK_ADMIN_USER", "lab-admin")
+    monkeypatch.setenv("KEYCLOAK_ADMIN_PASSWORD", "lab-password")
+    monkeypatch.delenv("KEYCLOAK_ALLOW_PASSWORD_GRANT", raising=False)
+
+    with pytest.raises(RuntimeError, match="KEYCLOAK_ALLOW_PASSWORD_GRANT"):
+        scanner._configuration()
