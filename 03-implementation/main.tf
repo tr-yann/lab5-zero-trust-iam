@@ -8,10 +8,9 @@ terraform {
 }
 
 provider "keycloak" {
-  client_id = "admin-cli"
-  username  = "admin"
-  password  = "admin"
-  url       = "http://localhost:8080"
+  client_id     = var.keycloak_client_id
+  client_secret = var.keycloak_client_secret
+  url           = var.keycloak_url
 }
 
 resource "keycloak_group" "helpdesk" {
@@ -30,8 +29,8 @@ resource "keycloak_user" "john_doe" {
   enabled  = true
 
   initial_password {
-    value     = "P@ssw0rd123!"
-    temporary = false
+    value     = var.initial_user_password
+    temporary = true
   }
 }
 
