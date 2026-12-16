@@ -58,6 +58,15 @@ jobs:
           while IFS= read -r -d '' script; do
             bash -n "$script"
           done < <(find . -name '*.sh' -not -path '*/.git/*' -print0)
+      - name: Validate Terraform configuration
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.9.8"
+      - name: Terraform format, initialization and validation
+        run: |
+          terraform -chdir=03-implementation fmt -check -recursive
+          terraform -chdir=03-implementation init -backend=false -input=false
+          terraform -chdir=03-implementation validate
       - name: Run automated tests
         run: |
           if find . -type f -path "*/test*.py" -not -path "*/.venv/*" | grep -q .; then
