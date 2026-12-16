@@ -8,7 +8,7 @@ A mid-sized financial entity needs to migrate from a flat network perimeter to a
 ## Key Features
 - **Identity Provider:** A local Keycloak instance deployed via Docker.
 - **Infrastructure as Code:** Terraform configuration to provision users, groups, and roles.
-- **Automated Governance:** A Python script that connects to the Keycloak API and scans for over-privileged accounts (violations of least privilege).
+- **Automated Governance:** A Python scanner that uses a least-privilege Keycloak service account through the client-credentials grant and detects conflicting group memberships. The admin-cli password grant is disabled unless explicitly enabled for a local demonstration.
 - **Framework Alignment:** Mapped to NIST SP 800-207 (Zero Trust Architecture) and ISO 27001 Annex A.5.15 (Access Control).
 
 ## Repository Structure
@@ -33,7 +33,7 @@ Une entité financière de taille moyenne doit migrer d'un périmètre réseau p
 ## Fonctionnalités Clés
 - **Fournisseur d'Identité :** Une instance locale de Keycloak déployée via Docker.
 - **Infrastructure as Code :** Configuration Terraform pour provisionner les utilisateurs, groupes et rôles.
-- **Gouvernance Automatisée :** Un script Python qui se connecte à l'API Keycloak et scanne les comptes sur-privilégiés (violations du moindre privilège).
+- **Gouvernance Automatisée :** Un scanner Python qui utilise un compte de service Keycloak à privilèges minimaux via le flux client-credentials et détecte les appartenances à des groupes incompatibles. Le flux par mot de passe admin-cli est désactivé, sauf activation explicite pour une démonstration locale.
 - **Alignement avec les Frameworks :** Mappé à NIST SP 800-207 (Zero Trust Architecture) et ISO 27001 Annexe A.5.15 (Contrôle d'Accès).
 
 ## Structure du Répertoire
@@ -45,7 +45,6 @@ Une entité financière de taille moyenne doit migrer d'un périmètre réseau p
 
 </details>
 
+## AI-enabled threat and resilience assurance / Assurance des menaces et de la résilience
 
-
-
-
+- [AI-enabled threat and resilience assurance (EN/FR)](docs/AI_ENABLED_THREAT_RESILIENCE_EN_FR.md)
