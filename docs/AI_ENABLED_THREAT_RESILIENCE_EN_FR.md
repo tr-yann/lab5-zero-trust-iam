@@ -11,3 +11,11 @@ Test a compromised user and privileged identity. Evidence should show detection,
 Mesures : MFA résistante à l'hameçonnage pour les accès sensibles, comptes administrateurs séparés, privilèges temporaires, jetons de courte durée, accès conditionnel, gouvernance du consentement OAuth, propriétaires identifiés des comptes de service, rotation, révocation des sessions et revue périodique des droits.
 
 Tester la compromission d'un utilisateur et d'un compte privilégié. Les preuves doivent couvrir la détection, la révocation des sessions et jetons, la réinitialisation des secrets, la revue des privilèges et le rétablissement d'un accès de confiance.
+
+## Identity assurance evidence | EN / FR
+
+### English
+Evidence should include MFA method and coverage, privileged-role inventory, access review, service-account owner, token lifetime, conditional-access decision, revocation test and recovery validation. Test both human and workload identities. Verify that compromised sessions and refresh tokens are invalidated, not merely that passwords have been changed.
+
+### Français
+Les preuves doivent inclure la méthode et la couverture MFA, l'inventaire des rôles privilégiés, la revue des accès, le propriétaire des comptes de service, la durée de vie des jetons, la décision d'accès conditionnel, le test de révocation et la validation de reprise. Tester les identités humaines et techniques. Vérifier l'invalidation des sessions et jetons de renouvellement compromis, pas seulement le changement du mot de passe.
