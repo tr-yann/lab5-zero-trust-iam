@@ -11,6 +11,34 @@ A mid-sized financial entity needs to migrate from a flat network perimeter to a
 - **Automated Governance:** A Python scanner that uses a least-privilege Keycloak service account through the client-credentials grant and detects conflicting group memberships. The admin-cli password grant is disabled unless explicitly enabled for a local demonstration.
 - **Framework Alignment:** Mapped to NIST SP 800-207 (Zero Trust Architecture) and ISO 27001 Annex A.5.15 (Access Control).
 
+## Secure Terraform authentication
+
+Use a dedicated confidential Keycloak client with only the realm-management permissions required to create and manage the lab groups and synthetic user. Do not use the built-in `admin-cli` password grant or commit secrets.
+
+```bash
+export TF_VAR_keycloak_client_secret='<dedicated service-account client secret>'
+export TF_VAR_initial_user_password='<unique password of at least 16 characters>'
+terraform -chdir=03-implementation init
+terraform -chdir=03-implementation validate
+terraform -chdir=03-implementation plan
+```
+
+The initial password is marked temporary so the synthetic user must change it at first sign-in. Supply both sensitive values through the shell or a secrets manager, never through a committed `.tfvars` file.
+
+## Authentification Terraform sécurisée
+
+Utiliser un client Keycloak confidentiel dédié, doté uniquement des autorisations realm-management nécessaires à la création et à la gestion des groupes du laboratoire et de l'utilisateur synthétique. Ne pas utiliser le flux par mot de passe du client intégré `admin-cli` et ne jamais versionner de secrets.
+
+```bash
+export TF_VAR_keycloak_client_secret='<secret du compte de service dédié>'
+export TF_VAR_initial_user_password='<mot de passe unique de 16 caractères minimum>'
+terraform -chdir=03-implementation init
+terraform -chdir=03-implementation validate
+terraform -chdir=03-implementation plan
+```
+
+Le mot de passe initial est temporaire afin que l'utilisateur synthétique doive le modifier lors de sa première connexion. Fournir ces deux valeurs sensibles via le shell ou un gestionnaire de secrets, jamais dans un fichier `.tfvars` versionné.
+
 ## Repository Structure
 - `01-context/`: Business problem and scope.
 - `02-architecture/`: Zero Trust architecture and IAM design.
