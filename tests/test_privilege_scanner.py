@@ -76,3 +76,17 @@ def test_password_grant_requires_explicit_local_lab_opt_in(monkeypatch):
 
     with pytest.raises(RuntimeError, match="KEYCLOAK_ALLOW_PASSWORD_GRANT"):
         scanner._configuration()
+
+
+def test_terraform_uses_sensitive_service_account_and_user_password_variables():
+    root = Path(__file__).resolve().parents[1]
+    main_tf = (root / "03-implementation/main.tf").read_text(encoding="utf-8")
+    variables_tf = (root / "03-implementation/variables.tf").read_text(encoding="utf-8")
+
+    assert 'client_id     = var.keycloak_client_id' in main_tf
+    assert 'client_secret = var.keycloak_client_secret' in main_tf
+    assert 'value     = var.initial_user_password' in main_tf
+    assert 'password  = "admin"' not in main_tf
+    assert 'P@ssw0rd123!' not in main_tf
+    assert 'sensitive   = true' in variables_tf
+    assert 'nullable    = false' in variables_tf
