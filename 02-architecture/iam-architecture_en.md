@@ -2,31 +2,31 @@
 
 # Zero Trust IAM Architecture
 
-## 1. The Core Philosophy
-Under the NIST SP 800-207 Zero Trust model, we must "never trust, always verify" and "assume breach." In this lab, we focus on the identity plane: the network location no longer grants access. Identity, context, and least privilege are the new perimeter.
+## 1. Core principles
+NIST SP 800-207 describes Zero Trust as an approach that removes implicit trust based on network location. Access decisions should be explicit, context-aware and continuously reassessed where appropriate. This lab focuses on the identity plane; it does not implement a complete enterprise Zero Trust architecture.
 
-## 2. Component Design
+## 2. Component design
 
-### Keycloak (Identity Provider)
-- **Role:** Centralized Identity Provider (IdP) using OpenID Connect (OIDC).
-- **Deployment:** Local Docker container.
-- **Rationale:** Simulates an enterprise IdP (like Entra ID or Okta) without cloud costs.
+### Keycloak (identity provider)
+- **Role:** Central identity provider using OpenID Connect (OIDC).
+- **Deployment:** Local Docker container for the training environment.
+- **Rationale:** Simulates selected enterprise identity-provider functions without requiring a cloud subscription. It is not a substitute for production identity governance or resilience controls.
 
-### Terraform (Provisioning)
-- **Role:** Infrastructure as Code (IaC) for identity.
-- **Rationale:** Creates users, groups, and role mappings deterministically. In a real Zero Trust environment, human error in access provisioning is the biggest risk. IaC prevents manual clicking errors and provides an audit trail.
+### Terraform (identity provisioning)
+- **Role:** Infrastructure as Code (IaC) for repeatable provisioning of selected identity objects and role mappings.
+- **Rationale:** Version-controlled configuration can improve repeatability, reviewability and traceability. It does not eliminate provisioning errors: incorrect code, excessive permissions, state exposure, drift and failed revocation remain risks. Changes require peer review, plan inspection, controlled execution and reconciliation with the identity provider.
 
-### Python (Governance Scanner)
-- **Role:** Automated compliance checking.
-- **Rationale:** Access reviews are often manual and infrequent. An automated script acts as a Continuous Control Monitoring (CCM) tool, querying the Keycloak API to detect "privilege creep."
+### Python (governance scanner)
+- **Role:** Demonstration of automated access-control checks against the Keycloak API.
+- **Rationale:** A scripted review can identify selected policy violations between scheduled manual reviews. It is a supporting control, not a replacement for accountable access certification, joiner/mover/leaver processes or privileged-access monitoring.
 
-## 3. The Threat Model (Privilege Creep)
-The most common identity threat is "privilege creep." A user joins as a Helpdesk technician, then moves to Finance, but their old Helpdesk roles are never revoked. 
+## 3. Threat scenario: privilege accumulation
+A user changes roles, for example from Helpdesk to Finance, but access from the previous role is not revoked. The resulting accumulation of permissions may violate least privilege and separation-of-duties requirements.
 
-We will simulate this exact scenario in Terraform:
-- We will create a `Helpdesk_Group` and an `Admin_Group`.
-- We will create a user named `john.doe`.
-- We will intentionally assign `john.doe` to BOTH groups, simulating a provisioning error.
-- The Python scanner will be tasked with finding this exact violation.
+The lab simulates this scenario in Terraform:
+- Create a **Helpdesk_Group** and an **Admin_Group**.
+- Create a test user named **john.doe**.
+- Intentionally assign the test user to both groups to represent a provisioning-policy violation.
+- Run the Python scanner to detect the unexpected membership.
 
-
+The seeded membership is test data. Do not reuse the example account or intentionally conflicting assignments in a production identity environment.
