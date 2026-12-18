@@ -14,4 +14,6 @@
 - The Keycloak instance is running locally without TLS. In production, all traffic to the IdP must be encrypted (HTTPS).
 - The admin credentials for Keycloak are hardcoded in the Terraform file for lab purposes. In production, these must be injected via environment variables or a secrets manager.
 
+## Evidence and interpretation note
 
+The local lab demonstrates selected identity-governance checks; it is not a complete Zero Trust deployment. Credential handling and transport-security statements must match the current Terraform and runtime configuration. Do not describe a credential as hard-coded unless the current source confirms it.
