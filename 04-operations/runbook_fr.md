@@ -30,9 +30,9 @@ Le scanner vérifie actuellement les appartenances conflictuelles aux groupes Ke
 - Envoyer la liste aux responsables de départements pour approbation.
 - Révoquer tout accès qui n'est plus nécessaire (moindre privilège).
 
-## 3. Processus d'Escalade de Privilèges
-- Si un utilisateur a besoin d'un accès Admin temporaire, il doit en faire la demande via un ticket.
-- L'accès est accordé via un rôle "Just-In-Time" (JIT) avec une durée maximale de 24 heures.
-- Le scanner automatisé s'exécute quotidiennement pour s'assurer que les rôles JIT ne restent pas actifs.
+## 3. Processus d'escalade des privilèges
+Pour une organisation adoptant ce runbook, tout accès privilégié temporaire doit faire l'objet d'une demande via un ticket ou un workflow approuvé, avec approbateur identifié, justification métier, durée limitée et surveillance. Une limite de 24 heures peut être retenue comme objectif interne lorsque cela est pertinent.
+
+Le scanner actuel du dépôt ne provisionne pas les accès JIT, n'impose pas leur expiration et ne vérifie pas les rôles JIT actifs. Ces capacités doivent être implémentées et testées séparément avant d'être présentées comme des contrôles automatisés. Vérifier la révocation dans le fournisseur d'identité et conserver les preuves.
 
 
