@@ -1,5 +1,9 @@
 ﻿# Lab 5: Zero Trust Identity and Access Management (IAM)
 
+[English](#english-version) | [Français](#french-version)
+
+<a id="english-version"></a>
+
 English Version (Scroll down for French Version)
 
 ## Business Problem
@@ -53,6 +57,7 @@ Le mot de passe initial est temporaire afin que l'utilisateur synthétique doive
 
 <br>
 
+<a id="french-version"></a>
 # Lab 5 : Gestion des Identités et des Accès (IAM) Zero Trust
 
 ## Le Problème Métier
