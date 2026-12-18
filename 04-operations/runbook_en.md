@@ -31,8 +31,8 @@ The scanner currently checks membership conflicts between the exact Keycloak gro
 - Revoke any access that is no longer required (least privilege).
 
 ## 3. Privilege Escalation Process
-- If a user requires temporary Admin access, they must request it via a ticket.
-- Access is granted via a "Just-In-Time" (JIT) role with a maximum duration of 24 hours.
-- The automated scanner runs daily to ensure JIT roles are not left active.
+For an organisation adopting this runbook, temporary privileged access should be requested through an approved ticket or access workflow, with a named approver, business justification, time limit and monitoring. A 24-hour maximum may be selected as an internal target where appropriate.
+
+The current repository scanner does not provision JIT access, enforce expiry or check active JIT roles. Implement and test those capabilities separately before describing them as automated controls. Verify revocation through the identity provider and retain the evidence.
 
 
