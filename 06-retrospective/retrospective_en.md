@@ -3,7 +3,7 @@
 # Retrospective: Lab 5
 
 ## What Worked Well
-- **Identity as the Perimeter:** Using Keycloak locally proved that we do not need a complex network setup to demonstrate Zero Trust. The identity provider is the new control plane.
+- **Identity as a control plane:** The local Keycloak setup illustrates selected identity and access controls without requiring a complex network lab. An identity provider is one component of a Zero Trust architecture; identity controls alone do not establish Zero Trust.
 - **Governance as Code:** Writing a Python script to query the Keycloak API and detect privilege creep is a huge step up from manual Excel reviews. It provides immediate, actionable evidence for auditors.
 
 ## What I Would Do Differently
