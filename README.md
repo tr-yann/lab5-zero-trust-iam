@@ -85,3 +85,8 @@ Une entité financière de taille moyenne doit migrer d'un périmètre réseau p
 ## Advanced threat and resilience assurance / Assurance des menaces et de la résilience
 
 - [Advanced threat and resilience assurance (EN/FR)](docs/ADVANCED_THREAT_AND_RESILIENCE_ASSURANCE_EN_FR.md)
+
+## Governance and leadership resources
+
+- [Identity governance and access assurance (EN)](05-governance/identity-governance-assurance_en.md)
+- [Identity governance and access assurance (FR)](05-governance/identity-governance-assurance_fr.md)

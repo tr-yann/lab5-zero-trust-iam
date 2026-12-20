@@ -3,7 +3,7 @@
 # Retour d'Expérience : Lab 5
 
 ## Ce qui a bien fonctionné
-- **L'Identité comme Périmètre :** L'utilisation de Keycloak en local a prouvé que nous n'avons pas besoin d'une configuration réseau complexe pour démontrer le Zero Trust. Le fournisseur d'identité est le nouveau plan de contrôle.
+- **L'identité comme plan de contrôle :** L'environnement Keycloak local illustre certains contrôles d'identité et d'accès sans nécessiter un lab réseau complexe. Un fournisseur d'identité constitue un composant d'une architecture Zero Trust ; les seuls contrôles d'identité ne suffisent pas à établir une telle architecture.
 - **La Gouvernance as Code :** Écrire un script Python pour interroger l'API Keycloak et détecter la dérive des privilèges est une énorme amélioration par rapport aux revues manuelles sur Excel. Cela fournit des preuves immédiates et exploitables pour les auditeurs.
 
 ## Ce que je ferais différemment
