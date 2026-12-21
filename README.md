@@ -90,3 +90,10 @@ Une entité financière de taille moyenne doit migrer d'un périmètre réseau p
 
 - [Identity governance and access assurance (EN)](05-governance/identity-governance-assurance_en.md)
 - [Identity governance and access assurance (FR)](05-governance/identity-governance-assurance_fr.md)
+
+
+## Scenario status / Statut du scénario
+
+This is a synthetic local IAM exercise. The identity provider, users, groups and access events are lab fixtures; they do not represent a production tenant or a real organisation's access-control posture.
+
+Il s’agit d’un exercice IAM local et synthétique. Le fournisseur d’identité, les utilisateurs, les groupes et les événements d’accès sont des éléments de laboratoire ; ils ne représentent ni un tenant de production ni la posture de contrôle d’accès d’une organisation réelle.
