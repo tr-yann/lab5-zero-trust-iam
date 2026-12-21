@@ -24,3 +24,7 @@ Comptes orphelins, comptes privilégiés sans propriétaire, revues en retard, d
 - [ ] Revues documentées et exceptions suivies.
 - [ ] Incompatibilités de fonctions évaluées.
 - [ ] Accès d'urgence surveillés et revus.
+
+## Cycle de vie cryptographique des identités et des racines de confiance
+
+Inclure les services d’identité et d’authentification dans l’inventaire cryptographique : clés de signature du fournisseur d’identité, clés de signature et de chiffrement SAML/OIDC, certificats de signature des jetons, relations de fédération, autorités de certification, dépendances HSM, points de terminaison TLS et identifiants interservices. Consigner le propriétaire des clés/certificats, les algorithmes et paramètres, les échéances et fenêtres de rotation, les applications dépendantes, les dépendances fournisseurs, les voies de mise à niveau et les modalités de reprise. Prioriser les ancres de confiance et les services d’identité, dont dépendent de nombreuses applications. Tester le renouvellement des clés, l’actualisation des métadonnées, la validation des jetons, la continuité des sessions et le retour arrière avec des applications représentatives avant toute modification en production. Exiger des fournisseurs des preuves de support des protocoles hybrides et post-quantiques ainsi que de crypto-agilité ; distinguer le renforcement transitoire des clés conventionnelles de la migration post-quantique effective.

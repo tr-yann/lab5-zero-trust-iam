@@ -24,3 +24,7 @@ Orphan accounts, privileged accounts without owners, overdue access reviews, rev
 - [ ] Reviews evidenced and exceptions tracked.
 - [ ] Conflicting duties assessed.
 - [ ] Emergency access monitored and reviewed.
+
+## Cryptographic identity and trust-root lifecycle
+
+Include identity and authentication services in the cryptographic inventory: identity-provider signing keys, SAML/OIDC signing and encryption keys, token-signing certificates, federation trust, certificate authorities, HSM dependencies, TLS endpoints and service-to-service credentials. Record key/certificate ownership, algorithm and parameters, expiry and rotation windows, relying applications, supplier dependencies, upgrade path and recovery arrangements. Prioritise trust anchors and identity services because many applications depend on them. Test key rollover, metadata refresh, token validation, session continuity and rollback with representative relying parties before production changes. Obtain supplier evidence for post-quantum and hybrid protocol support and crypto-agility; distinguish interim conventional-key hardening from actual post-quantum migration.
