@@ -11,8 +11,8 @@
 - **Alerting :** Le script Python s'affiche actuellement dans la console. En production, il devrait envoyer une alerte à un SIEM (comme Wazuh du Lab 3) ou à un canal Slack.
 
 ## Risques Résiduels
-- L'instance Keycloak tourne en local sans TLS. En production, tout le trafic vers l'IdP doit être chiffré (HTTPS).
-- Les identifiants admin de Keycloak sont codés en dur dans le fichier Terraform pour les besoins du lab. En production, ceux-ci doivent être injectés via des variables d'environnement ou un gestionnaire de secrets.
+- L'exemple Keycloak local utilise HTTP sur l'interface de boucle locale pour le développement ; cette configuration de transport n'est pas acceptable en production. Les déploiements de production exigent HTTPS avec validation des certificats et un point de terminaison ou proxy inverse correctement protégé.
+- Le fournisseur Terraform reçoit le secret du client confidentiel et le mot de passe initial de l'utilisateur synthétique via des variables sensibles fournies par l'environnement. Ces valeurs doivent rester hors du contrôle de version et les flux d'état Terraform doivent être protégés ; dans les environnements partagés, utiliser un gestionnaire de secrets ou un mécanisme d'injection contrôlé.
 
 ## Note sur les preuves et l'interprétation
 
