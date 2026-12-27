@@ -90,3 +90,14 @@ def test_terraform_uses_sensitive_service_account_and_user_password_variables():
     assert 'P@ssw0rd123!' not in main_tf
     assert 'sensitive   = true' in variables_tf
     assert 'nullable    = false' in variables_tf
+
+
+
+def test_keycloak_compose_requires_unique_credentials_and_loopback_binding():
+    root = Path(__file__).resolve().parents[1]
+    compose = (root / "03-implementation/docker-compose.yml").read_text(encoding="utf-8")
+    assert "${KEYCLOAK_ADMIN:?" in compose
+    assert "${KEYCLOAK_ADMIN_PASSWORD:?" in compose
+    assert "127.0.0.1:8080:8080" in compose
+    assert "KEYCLOAK_ADMIN_PASSWORD: admin" not in compose
+    assert '"8080:8080"' not in compose
