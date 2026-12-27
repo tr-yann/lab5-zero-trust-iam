@@ -15,6 +15,20 @@ A mid-sized financial entity needs to migrate from a flat network perimeter to a
 - **Automated Governance:** A Python scanner that uses a least-privilege Keycloak service account through the client-credentials grant and detects conflicting group memberships. The admin-cli password grant is disabled unless explicitly enabled for a local demonstration.
 - **Framework Alignment:** Mapped to NIST SP 800-207 (Zero Trust Architecture) and ISO 27001 Annex A.5.15 (Access Control).
 
+## Run the local Keycloak instance
+
+The development server is published on loopback only. Supply a unique local administrator password; the Compose file has no built-in default credentials.
+
+```bash
+export KEYCLOAK_ADMIN=lab-admin
+export KEYCLOAK_ADMIN_PASSWORD="$(python -c 'import secrets; print(secrets.token_urlsafe(24))')"
+docker compose -f 03-implementation/docker-compose.yml up -d
+curl --fail http://127.0.0.1:8080/realms/master
+docker compose -f 03-implementation/docker-compose.yml down
+```
+
+This `start-dev` configuration is for an isolated training environment, not production. Do not expose port 8080 beyond the local host.
+
 ## Secure Terraform authentication
 
 Use a dedicated confidential Keycloak client with only the realm-management permissions required to create and manage the lab groups and synthetic user. Do not use the built-in `admin-cli` password grant or commit secrets.
@@ -28,6 +42,20 @@ terraform -chdir=03-implementation plan
 ```
 
 The initial password is marked temporary so the synthetic user must change it at first sign-in. Supply both sensitive values through the shell or a secrets manager, never through a committed `.tfvars` file.
+
+## Exécuter l'instance Keycloak locale
+
+Le serveur de développement est publié uniquement sur l'interface locale. Fournir un mot de passe administrateur local unique ; le fichier Compose ne contient aucun identifiant par défaut.
+
+```bash
+export KEYCLOAK_ADMIN=lab-admin
+export KEYCLOAK_ADMIN_PASSWORD="$(python -c 'import secrets; print(secrets.token_urlsafe(24))')"
+docker compose -f 03-implementation/docker-compose.yml up -d
+curl --fail http://127.0.0.1:8080/realms/master
+docker compose -f 03-implementation/docker-compose.yml down
+```
+
+Cette configuration `start-dev` est réservée à un environnement pédagogique isolé, et non à la production. Ne pas exposer le port 8080 au-delà de l'hôte local.
 
 ## Authentification Terraform sécurisée
 
