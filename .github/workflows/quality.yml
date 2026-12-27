@@ -67,6 +67,37 @@ jobs:
           terraform -chdir=03-implementation fmt -check -recursive
           terraform -chdir=03-implementation init -backend=false -input=false
           terraform -chdir=03-implementation validate
+      - name: Runtime-smoke-test the local Keycloak identity provider
+        timeout-minutes: 8
+        run: |
+          set -euo pipefail
+          export KEYCLOAK_ADMIN=ci-admin
+          export KEYCLOAK_ADMIN_PASSWORD="$(python -c 'import secrets; print(secrets.token_urlsafe(32))')"
+          docker compose -f 03-implementation/docker-compose.yml config --quiet
+          docker compose -f 03-implementation/docker-compose.yml up -d
+          cleanup() {
+            docker compose -f 03-implementation/docker-compose.yml down --volumes --remove-orphans
+          }
+          trap cleanup EXIT
+          ready=false
+          for attempt in $(seq 1 60); do
+            if curl --fail --silent http://127.0.0.1:8080/realms/master >/dev/null; then
+              ready=true
+              break
+            fi
+            sleep 5
+          done
+          if [ "$ready" != true ]; then
+            docker compose -f 03-implementation/docker-compose.yml ps
+            docker logs lab5-keycloak
+            exit 1
+          fi
+          docker exec lab5-keycloak /opt/keycloak/bin/kcadm.sh config credentials \
+            --server http://localhost:8080 --realm master \
+            --user "$KEYCLOAK_ADMIN" --password "$KEYCLOAK_ADMIN_PASSWORD"
+          docker exec lab5-keycloak /opt/keycloak/bin/kcadm.sh get groups -r master >/dev/null
+          echo "Keycloak became ready and accepted an authenticated administrative API request."
+
       - name: Run automated tests
         run: |
           if find . -type f -path "*/test*.py" -not -path "*/.venv/*" | grep -q .; then
