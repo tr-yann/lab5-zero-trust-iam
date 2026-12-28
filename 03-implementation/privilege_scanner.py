@@ -9,7 +9,9 @@ from __future__ import annotations
 
 import os
 import sys
+import json
 from typing import Any
+from urllib.parse import urlsplit
 
 import requests
 
@@ -18,6 +20,18 @@ TIMEOUT_SECONDS = 10
 
 def _configuration() -> tuple[str, str, dict[str, str]]:
     base_url = os.getenv("KEYCLOAK_URL", "http://localhost:8080").rstrip("/")
+    parsed = urlsplit(base_url)
+    if (
+        parsed.scheme not in {"http", "https"}
+        or not parsed.hostname
+        or parsed.username is not None
+        or parsed.password is not None
+        or parsed.query
+        or parsed.fragment
+    ):
+        raise RuntimeError("KEYCLOAK_URL must be an absolute HTTP(S) URL without embedded credentials, query or fragment.")
+    if parsed.scheme == "http" and parsed.hostname.lower() not in {"localhost", "127.0.0.1", "::1"}:
+        raise RuntimeError("KEYCLOAK_URL must use HTTPS for non-loopback hosts.")
     realm = os.getenv("KEYCLOAK_REALM", "master")
     client_id = os.getenv("KEYCLOAK_CLIENT_ID")
     client_secret = os.getenv("KEYCLOAK_CLIENT_SECRET")
@@ -68,7 +82,13 @@ def _fetch_all(url: str, headers: dict[str, str]) -> list[dict[str, Any]]:
     results: list[dict[str, Any]] = []
     first = 0
     page_size = 100
+    seen_page_fingerprints: set[str] = set()
+    seen_resource_ids: set[str] = set()
+    page_count = 0
     while True:
+        page_count += 1
+        if page_count > 10000:
+            raise RuntimeError(f"Pagination safety limit exceeded for {url}.")
         page = _request_json(
             "GET",
             url,
@@ -79,10 +99,21 @@ def _fetch_all(url: str, headers: dict[str, str]) -> list[dict[str, Any]]:
             raise RuntimeError(f"Unexpected paginated response from {url}.")
         if any(not isinstance(item, dict) for item in page):
             raise RuntimeError(f"Malformed item in paginated response from {url}.")
+        fingerprint = json.dumps(page, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+        if fingerprint in seen_page_fingerprints and page:
+            raise RuntimeError(f"Repeated page detected while paginating {url}; refusing a potentially truncated scan.")
+        seen_page_fingerprints.add(fingerprint)
+        for item in page:
+            resource_id = item.get("id")
+            if resource_id is not None:
+                normalized_id = str(resource_id)
+                if normalized_id in seen_resource_ids:
+                    raise RuntimeError(f"Duplicate resource ID {normalized_id!r} while paginating {url}.")
+                seen_resource_ids.add(normalized_id)
         results.extend(page)
         if len(page) < page_size:
             return results
-        first += page_size
+        first += len(page)
 
 
 def find_privilege_creep(
