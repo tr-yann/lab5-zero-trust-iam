@@ -1,4 +1,4 @@
-# lab5-zero-trust-iam — Dual-door pathway application / Application aux parcours des deux portes
+# lab5-zero-trust-iam - Dual-door pathway application / Application aux parcours des deux portes
 
 **Identity / Identité:** A primary; B supporting.
 
