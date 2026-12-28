@@ -24,7 +24,7 @@ def update_quality_validator(text):
 
 changed = []
 for path in ROOT.rglob("*"):
-    if not path.is_file() or path.name == "standardize_language_suffixes.py" or EXCLUDED.intersection(path.parts) or path.suffix.lower() not in TEXT_SUFFIXES:
+    if not path.is_file() or path.name in {"standardize_language_suffixes.py", "quality.yml"} or EXCLUDED.intersection(path.parts) or path.suffix.lower() not in TEXT_SUFFIXES:
         continue
     try:
         original = path.read_text(encoding="utf-8-sig")
