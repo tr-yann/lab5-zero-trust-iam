@@ -4,10 +4,10 @@ import re
 ROOT = Path.cwd()
 EXCLUDED = {".git", ".venv", "venv", "node_modules", ".terraform", "__pycache__"}
 REPLACEMENTS = (
-    (re.compile(r"_EN_FR(?=\.md$)", re.I), ".en-fr"),
-    (re.compile(r"_en-fr(?=\.md$)", re.I), ".en-fr"),
-    (re.compile(r"_en(?=\.md$)", re.I), ".en"),
-    (re.compile(r"_fr(?=\.md$)", re.I), ".fr"),
+    (re.compile(r"_EN_FR\.md", re.I), ".en-fr.md"),
+    (re.compile(r"_en-fr\.md", re.I), ".en-fr.md"),
+    (re.compile(r"_en\.md", re.I), ".en.md"),
+    (re.compile(r"_fr\.md", re.I), ".fr.md"),
 )
 TEXT_SUFFIXES = {".md", ".py", ".yml", ".yaml", ".toml", ".json", ".sh", ".ps1", ".txt", ".xml", ".html", ".js", ".ts", ".tf", ".hcl", ".csv"}
 
@@ -24,15 +24,17 @@ def update_quality_validator(text):
 
 changed = []
 for path in ROOT.rglob("*"):
-    if not path.is_file() or EXCLUDED.intersection(path.parts) or path.suffix.lower() not in TEXT_SUFFIXES:
+    if not path.is_file() or path.name == "standardize_language_suffixes.py" or EXCLUDED.intersection(path.parts) or path.suffix.lower() not in TEXT_SUFFIXES:
         continue
     try:
         original = path.read_text(encoding="utf-8-sig")
     except (UnicodeDecodeError, OSError):
         continue
-    updated = update_quality_validator(original) if path.name == "quality.yml" else original
+    updated = original
     for pattern, replacement in REPLACEMENTS:
         updated = pattern.sub(replacement, updated)
+    if path.name == "quality.yml":
+        updated = update_quality_validator(updated)
     if path.name == "quality.yml":
         repo = ROOT.name
         special = {
