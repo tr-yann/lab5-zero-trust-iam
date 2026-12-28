@@ -1,4 +1,4 @@
-﻿# Lab 5: Zero Trust Identity and Access Management (IAM)
+# Lab 5: Zero Trust Identity and Access Management (IAM)
 
 [English](#english-version) | [Français](#french-version)
 
@@ -108,16 +108,16 @@ Une entité financière de taille moyenne doit migrer d'un périmètre réseau p
 
 ## Phishing-resistant identity assurance / Assurance des identités résistantes à l'hameçonnage
 
-- [Phishing-tool threat model and defensive validation (EN/FR)](https://github.com/tr-yann/lab3-detection-response-reporting/blob/main/docs/PHISHING_TOOL_DEFENSIVE_VALIDATION_EN_FR.md)
+- [Phishing-tool threat model and defensive validation (EN/FR)](https://github.com/tr-yann/lab3-detection-response-reporting/blob/main/docs/PHISHING_TOOL_DEFENSIVE_VALIDATION.en-fr.md)
 
 ## Advanced threat and resilience assurance / Assurance des menaces et de la résilience
 
-- [Advanced threat and resilience assurance (EN/FR)](docs/ADVANCED_THREAT_AND_RESILIENCE_ASSURANCE_EN_FR.md)
+- [Advanced threat and resilience assurance (EN/FR)](docs/ADVANCED_THREAT_AND_RESILIENCE_ASSURANCE.en-fr.md)
 
 ## Governance and leadership resources
 
-- [Identity governance and access assurance (EN)](05-governance/identity-governance-assurance_en.md)
-- [Identity governance and access assurance (FR)](05-governance/identity-governance-assurance_fr.md)
+- [Identity governance and access assurance (EN)](05-governance/identity-governance-assurance.en.md)
+- [Identity governance and access assurance (FR)](05-governance/identity-governance-assurance.fr.md)
 
 
 ## Scenario status / Statut du scénario

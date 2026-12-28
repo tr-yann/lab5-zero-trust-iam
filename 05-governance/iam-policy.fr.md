@@ -1,4 +1,4 @@
-[Read in English](iam-policy_en.md) | Version Française
+[Read in English](iam-policy.en.md) | Version Française
 
 # Politique de gestion des identités et des accès (IAM)
 
