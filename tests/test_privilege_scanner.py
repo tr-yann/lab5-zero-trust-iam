@@ -101,3 +101,68 @@ def test_keycloak_compose_requires_unique_credentials_and_loopback_binding():
     assert "127.0.0.1:8080:8080" in compose
     assert "KEYCLOAK_ADMIN_PASSWORD: admin" not in compose
     assert '"8080:8080"' not in compose
+
+
+def test_remote_keycloak_endpoint_requires_https(monkeypatch):
+    import pytest
+
+    monkeypatch.setenv("KEYCLOAK_URL", "http://keycloak.example.test")
+    monkeypatch.setenv("KEYCLOAK_CLIENT_ID", "iam-audit")
+    monkeypatch.setenv("KEYCLOAK_CLIENT_SECRET", "secret")
+    with pytest.raises(RuntimeError, match="HTTPS"):
+        scanner._configuration()
+
+
+def test_loopback_http_is_allowed_for_local_lab(monkeypatch):
+    monkeypatch.setenv("KEYCLOAK_URL", "http://127.0.0.1:8080/")
+    monkeypatch.setenv("KEYCLOAK_CLIENT_ID", "iam-audit")
+    monkeypatch.setenv("KEYCLOAK_CLIENT_SECRET", "secret")
+    base_url, _, _ = scanner._configuration()
+    assert base_url == "http://127.0.0.1:8080"
+
+
+def test_keycloak_url_rejects_embedded_credentials(monkeypatch):
+    import pytest
+
+    monkeypatch.setenv("KEYCLOAK_URL", "https://user:password@keycloak.example.test")
+    monkeypatch.setenv("KEYCLOAK_CLIENT_ID", "iam-audit")
+    monkeypatch.setenv("KEYCLOAK_CLIENT_SECRET", "secret")
+    with pytest.raises(RuntimeError, match="without embedded credentials"):
+        scanner._configuration()
+
+
+def test_pagination_rejects_repeated_full_page(monkeypatch):
+    import pytest
+
+    page = [{"id": f"user-{i}"} for i in range(100)]
+
+    class FakeResponse:
+        def raise_for_status(self):
+            pass
+
+        def json(self):
+            return page
+
+    monkeypatch.setattr(scanner.requests, "request", lambda *args, **kwargs: FakeResponse())
+    with pytest.raises(RuntimeError, match="Repeated page"):
+        scanner._fetch_all("https://keycloak.example.test/admin/users", {"Authorization": "Bearer test"})
+
+
+def test_pagination_rejects_duplicate_resource_ids_across_pages(monkeypatch):
+    import pytest
+
+    calls = {"count": 0}
+
+    class FakeResponse:
+        def raise_for_status(self):
+            pass
+
+        def json(self):
+            calls["count"] += 1
+            if calls["count"] == 1:
+                return [{"id": f"user-{i}"} for i in range(100)]
+            return [{"id": "user-0"}]
+
+    monkeypatch.setattr(scanner.requests, "request", lambda *args, **kwargs: FakeResponse())
+    with pytest.raises(RuntimeError, match="Duplicate resource ID"):
+        scanner._fetch_all("https://keycloak.example.test/admin/users", {"Authorization": "Bearer test"})
